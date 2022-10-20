@@ -40,8 +40,9 @@ Field Name | Value Type | Default Value    |  Notes
 `HasFunFact` | `bool` | No | `true` | This sets if your creature has a fact to be shared when its discovered on Creaturebook menu's right side. If enabled, would require you to add an ``i18n`` folder (See translations), inside the translation files, your fact should be stored like `"<CreatureNameprefix>_<CreatureID>_name" : "My creature fact"`
 `HasScientificName` | `bool` | `true` | This sets if your creature should have a scientific name. Enabling this will require `ScientificName` to be filled.
 `ScientificName` | `string` | Only if `HasScientificName` is enabled. | - | This is your creature's Latin scientific name. It will be displayed on the mod menu once your creature is discovered.
-`ImageOffsets` | `Vector2[]` | - | This offsets your creature's `book-image.png`'s placement on X axis.
-`ImageScales` | `float[]` | 0 | Does the same thing with `OffSetX`, but for Y axis.
+`ImageOffsets` | `Vector2[]` | - | Required. This offsets your creature's `book-image.png` files' placement. (1st element of array offsets the first, 2nd offsets the second and third offsets the third. Same of this goes for `ImageScales`)
+`ImageScales` | `float[]` | - | Required. Does the same thing as `ImageOffsets` but as scaling.
+`UseThisItem;` | `int` | - | Optional. Used when an item is attached to the notebook tool and clicked. Doesn't support JA and DGA items.
 `OverrideDefaultNaming` | `string` | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 
 # Creatures' Translatable Names and Descriptions?
