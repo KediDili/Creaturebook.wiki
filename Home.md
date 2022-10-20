@@ -24,11 +24,9 @@ Field Name | Value Type | Default Value    |  Notes
 `DisplayNameKey` | `string` | - | Best to have it. Name key for displaying the set's name. Note that it'll be used to pull translated text from i18n folder.
 `CreaturesBelongingToThisSet` | `int[]` | - | Required. You need to enter IDs of creatures **IN SEQUENCING ORDER**.
 `DiscoverWithThisItem` | `int` | - | Optional. This is used when an item is attached to the notebook tool and clicked. Doesn't support DGA and JA items.
-`OffsetsInMenu` | `Vector2[]` | - | Required. Used for offsetting said set's creatures' first images correctly in sets-only paging system. **Needs to be in sync with how `CreaturesBelongingToThisSet` is ordered.** Keep in mind that you don't have to account for placing creatures to the second half page if 
-your `NeedsSecondPage` is false or omitted.
+`OffsetsInMenu` | `Vector2[]` | - | Required. Used for offsetting said set's creatures' first images correctly in sets-only paging system. **Needs to be in sync with how `CreaturesBelongingToThisSet` is ordered.** Keep in mind that you don't have to account for placing creatures to the second half page if your `NeedsSecondPage` is false or omitted.
 `ScalesInMenu` | `float[]` | - | Required. Used for scaling said set's creatures' first images correctly in sets-only paging system. **Same syncing rule with `CreaturesBelongingToThisSet` and `OffsetsInMenu` applies to this as well.**
 `NeedsSecondPage` | `bool` | `false` | Decides whether if your set needs to use the second half in the menu. Useful for sets with many creatures.
-
 
 
 
@@ -44,7 +42,7 @@ Field Name | Value Type | Default Value    |  Notes
 `ScientificName` | `string` | Only if `HasScientificName` is enabled. | - | This is your creature's Latin scientific name. It will be displayed on the mod menu once your creature is discovered.
 `ImageOffsets` | `Vector2[]` | - | This offsets your creature's `book-image.png`'s placement on X axis.
 `ImageScales` | `float[]` | 0 | Does the same thing with `OffSetX`, but for Y axis.
-`OverrideDefaultNaming` | `string` | No | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
+`OverrideDefaultNaming` | `string` | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 
 # Creatures' Translatable Names and Descriptions?
 
