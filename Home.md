@@ -29,8 +29,8 @@ Field Name | Value Type | Is it Required? | Default Value    |  Notes
 
 Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
 
-# For any questions about something else than the chapter.json or creature.json
-## You mentioned a second way to discover creatures and stuff about spesific tiles in user guide, where is it's documentation?
+# Anything else than creature.json and chapter.json
+## You mentioned a second way to discover creatures and spesific tiles, where is it's documentation?
 - Here. You can have TileDatas to instantly discover a certain creature. You can do a patch like this to add one, but **note that this feature is untested.**:
 ```
 { 
