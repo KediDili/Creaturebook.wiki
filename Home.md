@@ -25,9 +25,9 @@ Field Name | Value Type | Is it Required? | Default Value    |  Notes
 `OverrideDefaultNaming` | `string` | No | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 `BelongsToSet` | `string` | No, and will be used only if your chapter's ``EnableSets`` is enabled. | `"Other"` | This is the name of the said creature's set. Any creatures with the same ``BelongsToSet`` will be assigned to same set. Creatures that are in same set aren't required to have sequencing pages, but rather would be preferred to have for better organization.
 
-# Nice and all but I don't see anything about creatures' translatable display names or descriptions?
+# Creatures' Translatable Names and Descriptions?
 
-Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
+Yes you don't see it here. The answer is here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
 
 # Anything else than creature.json and chapter.json
 **You mentioned a second way to discover creatures and spesific tiles, where is it's documentation?**
