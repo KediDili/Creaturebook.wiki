@@ -3,27 +3,48 @@ Creaturebook is a framework that allows other modders to add their animals or pl
 
 **Warning! After this point, this documentation will assume that you have experience with creating content packs. If not, please see this wiki page**
 **https://stardewvalleywiki.com/Modding:Content_packs#For_modders**
+
+## Formatting for chapter.json
+Each `chapter.json` is possible to have these fields below:
+
+Field Name | Value Type | Default Value    |  Notes
+---------- | ---------- | ---------------- | ---------------
+`ChapterTitle` | `string` | - | This will be displayed on your chapter's header page in the book's own menu.
+`ChapterFolder` | `string` | - | Your chapter subfolder near the `chapter.json` and `manifest.json` need to be named after this field and it has to be unique among all of your chapters in a pack.
+`CreatureNamePrefix` | `string` | - | This has to be unique among all of your chapters in your pack, since the mod does its data storing using this, `ID`(see creature.json formatting below) and the packs's unique ID.
+`Author` | `string` | - | This will be displayed on your chapter's header page in the mod's book menu.
+`EnableSets` | `bool` | `false` | This chooses whether if your chapter should be opted in to the mod's Sets feature.
+`Sets` | `List<Set>` | - | Data required for sets feature is specified here. You'll need to use the new formatting for it, specified below.
+
+## Data for Sets 
+Each `Set` is possible to have these fields below:
+Field Name | Value Type | Default Value    |  Notes
+---------- | ---------- | ---------------- | ---------------
+`InternalName` | `string`| - | Required. Needs to be different from any other set's `InternalName` that are from the same chapter.
+`DisplayNameKey` | `string` | - | Best to have it. Name key for displaying the set's name. Note that it'll be used to pull translated text from i18n folder.
+`CreaturesBelongingToThisSet` | `int[]` | - | Required. You need to enter IDs of creatures **IN SEQUENCING ORDER**.
+`DiscoverWithThisItem` | `int` | - | Optional. This is used when an item is attached to the notebook tool and clicked. Doesn't support DGA and JA items.
+`OffsetsInMenu` | `Vector2[]` | - | Required. Used for offsetting said set's creatures' first images correctly in sets-only paging system. **Needs to be in sync with how `CreaturesBelongingToThisSet` is ordered.** Keep in mind that you don't have to account for placing creatures to the second half page if 
+your `NeedsSecondPage` is false or omitted.
+`ScalesInMenu` | `float[]` | - | Required. Used for scaling said set's creatures' first images correctly in sets-only paging system. **Same syncing rule with `CreaturesBelongingToThisSet` and `OffsetsInMenu` applies to this as well.**
+`NeedsSecondPage` | `bool` | `false` | Decides whether if your set needs to use the second half in the menu. Useful for sets with many creatures.
+
+
+
+
 ## Formatting for creature.json
 Each `creature.json` is possible to have these fields below:
 
-Field Name | Value Type | Is it Required? | Default Value    |  Notes
----------- | ---------- | --------------- | ---------------- | ---------------
-`ID` | `int` | Absolutely. | - | This is where your creature is in the chapter (This means the smaller ID a creature has, the earlier its page will be). It has to be unique for each creature that are in the same chapter. It always should begin with the first one having `0` as its ID, next one `1`, then `2`, and so goes on.
-`HasExtraImages` | `bool` | No | `false` | This sets if your creature owns one or two extra images to display on the Creaturebook menu. If enabled, it'll require the said creature to have a ``book-image_2.png`` under its subfolder. You can also have a ``book-image_3.png``, but it's optional even with this option enabled.
+Field Name | Value Type | Default Value    |  Notes
+---------- | ---------- | ---------------- | ---------------
+`ID` | `int` | - | This is where your creature is in the chapter (This means the smaller ID a creature has, the earlier its page will be). It has to be unique for each creature that are in the same chapter. It always should begin with the first one having `0` as its ID, next one `1`, then `2`, and so goes on.
+`HasExtraImages` | `bool` | `false` | This sets if your creature owns one or two extra images to display on the Creaturebook menu. If enabled, it'll require the said creature to have a ``book-image_2.png`` under its subfolder. You can also have a ``book-image_3.png``, but it's optional even with this option enabled.
 `HasFunFact` | `bool` | No | `true` | This sets if your creature has a fact to be shared when its discovered on Creaturebook menu's right side. If enabled, would require you to add an ``i18n`` folder (See translations), inside the translation files, your fact should be stored like `"<CreatureNameprefix>_<CreatureID>_name" : "My creature fact"`
-`HasScientificName` | `bool` | No | `true` | This sets if your creature should have a scientific name. Enabling this will require `ScientificName` to be filled.
+`HasScientificName` | `bool` | `true` | This sets if your creature should have a scientific name. Enabling this will require `ScientificName` to be filled.
 `ScientificName` | `string` | Only if `HasScientificName` is enabled. | - | This is your creature's Latin scientific name. It will be displayed on the mod menu once your creature is discovered.
-`OffsetX` | `int` | No | 0 | This offsets your creature's `book-image.png`'s placement on X axis.
-`OffsetY` | `int` | No | 0 | Does the same thing with `OffSetX`, but for Y axis.
-`Scale_1` | `float` | No | 1f | This changes the scale of your creature's `book-image.png`. The bigger the value is, the bigger it'll look!
-`OffsetX_2` | `int` | No | 0 | Does the same thing with `OffSetX`, but for `book-image_2.png`
-`OffsetY_2` | `int` | No | 0 | Does the same thing with `OffSetY`, but for `book-image_2.png`
-`Scale_2` | `float` | No | 1f | Does the same thing with `Scale_1`, but for `book-image_2.png`
-`OffsetX_3` | `int` | No | 0 | Does the same thing with `OffSetX`, but for `book-image_3.png`
-`OffsetY_3` | `int` | No | 0 | Does the same thing with `OffSetY`, but for `book-image_3.png`
-`Scale_3` | `float` | No | 1f | Does the same thing with `Scale_1`, but for `book-image_3.png`
+`ImageOffsets` | `Vector2[]` | - | This offsets your creature's `book-image.png`'s placement on X axis.
+`ImageScales` | `float[]` | 0 | Does the same thing with `OffSetX`, but for Y axis.
 `OverrideDefaultNaming` | `string` | No | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
-`BelongsToSet` | `string` | No, and will be used only if your chapter's ``EnableSets`` is enabled. | `"Other"` | This is the name of the said creature's set. Any creatures with the same ``BelongsToSet`` will be assigned to same set. Creatures that are in same set aren't required to have sequencing pages, but rather would be preferred to have for better organization.
 
 # Creatures' Translatable Names and Descriptions?
 
