@@ -81,11 +81,10 @@ Token Name | What input does it want? | Returns This Value Type | Nice but what'
           "Target": "KediDili.Creaturebook/<X content pack's UniqueID>.<Y chapter's `CreatureNamePrefix`>_<Z creature's ID>_Image1", //Do Image_2 or Image_3 if you want to change one of book-image_2.png or book-image_3.png files
 }
 ```
-#### But my image is smaller/bigger than the original. Is this any problem?
 - If this was an image from another mod/one of the game's own stuff you're patching, it obviously would be. I don't know if it'll be actually a trouble for Creaturebook, but in theory I don't think so since it doesn't care about dimensions. Though if it's too far from the original, original `Scale` and `Offset` values can make your image messed up.
 
-## I want to retexture Creaturebook's own assets. Can I do that?
-- Of course! All you should do is do any of these CP patches like:
+# Retexturing Creaturebook's own assets
+- Of course you can do it! All you should do is do any of these CP patches like:
 ```
 { 
   "Changes": [
