@@ -1,9 +1,9 @@
-# # Home
+# Home
 Creaturebook is a framework that allows other modders to add their animals or plants to the mod's own book. 
 
 **Warning! After this point, this documentation will assume that you have experience with creating content packs. If not, please see this wiki page**
 **https://stardewvalleywiki.com/Modding:Content_packs#For_modders**
-### Formatting for creature.json
+## Formatting for creature.json
 Each `creature.json` is possible to have these fields below:
 
 Field Name | Value Type | Is it Required? | Default Value    |  Notes
@@ -25,12 +25,12 @@ Field Name | Value Type | Is it Required? | Default Value    |  Notes
 `OverrideDefaultNaming` | `string` | No | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 `BelongsToSet` | `string` | No, and will be used only if your chapter's ``EnableSets`` is enabled. | `"Other"` | This is the name of the said creature's set. Any creatures with the same ``BelongsToSet`` will be assigned to same set. Creatures that are in same set aren't required to have sequencing pages, but rather would be preferred to have for better organization.
 
-## Nice and all but I don't see anything about creatures' translatable display names or descriptions?
+# Nice and all but I don't see anything about creatures' translatable display names or descriptions?
 
 Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
 
-## For any questions about something else than the chapter.json or creature.json
-### You mentioned a second way to discover creatures and stuff about spesific tiles in user guide, where is it's documentation?
+# For any questions about something else than the chapter.json or creature.json
+## You mentioned a second way to discover creatures and stuff about spesific tiles in user guide, where is it's documentation?
 - Here. You can have TileDatas to instantly discover a certain creature. You can do a patch like this to add one, but **note that this feature is untested.**:
 ```
 { 
@@ -55,10 +55,10 @@ Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creatu
 ]
 ```
 
-### Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?
+## Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?
 - No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
 
-### Can I access any of the data Creaturebook keeps track of?
+## Can I access any of the data Creaturebook keeps track of?
 - Sure, you can use it's Content Patcher intermod tokens! Here's what each one of them does:
 
 Token Name | What input does it want? | Returns This Value Type | Nice but what's value is this?
@@ -70,7 +70,7 @@ Token Name | What input does it want? | Returns This Value Type | Nice but what'
 
 **Don't forget to prefix this mod's UniqueID and a slash (`KediDili.Creaturebook/`) so that CP knows you want this mod's tokens.**
 
-### I want to change X content pack's Y chapter's Z creature's one of `book-image.png` files, is this possible?
+## I want to change X content pack's Y chapter's Z creature's one of `book-image.png` files, is this possible?
 - Absolutely! All you should do is do a CP patch like:
 ```
 {
@@ -83,7 +83,7 @@ Token Name | What input does it want? | Returns This Value Type | Nice but what'
 #### But my image is smaller/bigger than the original. Is this any problem?
 - If this was an image from another mod/one of the game's own stuff you're patching, it obviously would be. I don't know if it'll be actually a trouble for Creaturebook, but in theory I don't think so since it doesn't care about dimensions. Though if it's too far from the original, original `Scale` and `Offset` values can make your image messed up.
 
-### I want to retexture Creaturebook's own assets. Can I do that?
+## I want to retexture Creaturebook's own assets. Can I do that?
 - Of course! All you should do is do any of these CP patches like:
 ```
 { 
