@@ -30,7 +30,7 @@ Field Name | Value Type | Is it Required? | Default Value    |  Notes
 Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
 
 # Anything else than creature.json and chapter.json
-## You mentioned a second way to discover creatures and spesific tiles, where is it's documentation?
+**You mentioned a second way to discover creatures and spesific tiles, where is it's documentation?**
 - Here. You can have TileDatas to instantly discover a certain creature. You can do a patch like this to add one, but **note that this feature is untested.**:
 ```
 { 
@@ -55,10 +55,11 @@ Yes you don't. You'll find your answer here!: https://github.com/KediDili/Creatu
 ]
 ```
 
-## Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?
+**Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?**
 - No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
 
-## Can I access any of the data Creaturebook keeps track of?
+# Content Patcher Tokens
+**Can I access any of the data Creaturebook keeps track of?**
 - Sure, you can use it's Content Patcher intermod tokens! Here's what each one of them does:
 
 Token Name | What input does it want? | Returns This Value Type | Nice but what's value is this?
@@ -70,7 +71,7 @@ Token Name | What input does it want? | Returns This Value Type | Nice but what'
 
 **Don't forget to prefix this mod's UniqueID and a slash (`KediDili.Creaturebook/`) so that CP knows you want this mod's tokens.**
 
-## I want to change X content pack's Y chapter's Z creature's one of `book-image.png` files, is this possible?
+**I want to change X content pack's Y chapter's Z creature's one of `book-image.png` files, is this possible?**
 - Absolutely! All you should do is do a CP patch like:
 ```
 {
