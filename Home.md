@@ -45,11 +45,11 @@ Field Name | Value Type | Default Value    |  Notes
 `UseThisItem;` | `int` | - | Optional. Used when an item is attached to the notebook tool and clicked. Doesn't support JA and DGA items.
 `OverrideDefaultNaming` | `string` | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 
-# Creatures' Translatable Names and Descriptions?
+## Creatures' Translatable Names and Descriptions?
 
 Yes you don't see it here. The answer is here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
 
-# Anything else than creature.json and chapter.json
+## Anything else than creature.json and chapter.json
 **You mentioned a second way to discover creatures and spesific tiles, where is it's documentation?**
 - Here. You can have TileDatas to instantly discover a certain creature. You can do a patch like this to add one, but **note that this feature is untested.**:
 ```
@@ -78,7 +78,7 @@ Yes you don't see it here. The answer is here!: https://github.com/KediDili/Crea
 **Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?**
 - No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
 
-# Content Patcher Tokens
+## Content Patcher Tokens
 **Can I access any of the data Creaturebook keeps track of?**
 - Sure, you can use it's Content Patcher intermod tokens! Here's what each one of them does:
 
