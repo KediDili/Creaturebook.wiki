@@ -28,7 +28,7 @@ Field Name | Value Type | Default Value    |  Notes
 `CreatureNamePrefix` | `string` | - | This has to be unique among all of your chapters in your pack, since the mod does its data storing using this, `ID`(see creature.json formatting below) and the packs's unique ID.
 `Author` | `string` | - | This will be displayed on your chapter's header page in the mod's book menu.
 `EnableSets` | `bool` | `false` | This chooses whether if your chapter should be opted in to the mod's Sets feature.
-`Sets` | `List<Set>` | - | Data required for sets feature is specified here. You'll need to use the new formatting for it, specified below.
+`Sets` | `Set[]` | - | Data required for sets feature is specified here. You'll need to use the new formatting for it, specified below.
 
 ## Data for Sets 
 Each `Set` is possible to have these fields below:
@@ -40,8 +40,6 @@ Field Name | Value Type | Default Value    |  Notes
 `DiscoverWithThisItem` | `int` | - | Optional. This is used when an item is attached to the notebook tool and clicked. Doesn't support DGA and JA items.
 `OffsetsInMenu` | `Vector2[]` | - | Required. Used for offsetting said set's creatures' first images correctly in sets-only paging system. **Needs to be in sync with how `CreaturesBelongingToThisSet` is ordered.** Keep in mind that you don't have to account for placing creatures to the second half page if your `NeedsSecondPage` is false or omitted.
 `ScalesInMenu` | `float[]` | - | Required. Used for scaling said set's creatures' first images correctly in sets-only paging system. **Same syncing rule with `CreaturesBelongingToThisSet` and `OffsetsInMenu` applies to this as well.**
-`NeedsSecondPage` | `bool` | `false` | Decides whether if your set needs to use the second half in the menu. Useful for sets with many creatures.
-
 
 
 ## Formatting for creature.json
