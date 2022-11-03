@@ -57,6 +57,9 @@ Field Name | Value Type | Default Value    |  Notes
 `UseThisItem;` | `int` | - | Optional. Used when an item is attached to the notebook tool and clicked. Doesn't support JA and DGA items.
 `OverrideDefaultNaming` | `string` | - | This is used if you want your creature to be found by clicking an NPC-in-game-code that has a different internal name than how does Creaturebook name creatures' pages internally.
 
-## Creatures' Translatable Names and Descriptions?
 
-Yes you don't see it here. The answer is here!: https://github.com/KediDili/Creaturebook/blob/main/translation.md
+
+**Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?**
+- No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
+
+
