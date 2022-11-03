@@ -27,7 +27,7 @@
 **Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?**
 - No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
 
-## Content Patcher Tokens
+## CP Tokens
 **Can I access any of the data Creaturebook keeps track of?**
 - Sure, you can use it's Content Patcher intermod tokens! Here's what each one of them does:
 
@@ -40,19 +40,27 @@ Token Name | What input does it want? | Returns This Value Type | Nice but what'
 
 **Don't forget to prefix this mod's UniqueID and a slash (`KediDili.Creaturebook/`) so that CP knows you want this mod's tokens.**
 
-**I want to change X content pack's Y chapter's Z creature's one of `book-image.png` files, is this possible?**
+
+
+
+
+## Editing a CB pack's Notebook Images
 - Absolutely! All you should do is do a CP patch like:
 ```
 {
 	"LogName": "Changing Z creature's image",
 	"Action": "Load", //Can do EditImage too then completely replace the image
 	"FromFile": "assets/creature.png",
-          "Target": "KediDili.Creaturebook/<X content pack's UniqueID>.<Y chapter's `CreatureNamePrefix`>_<Z creature's ID>_Image1", //Do Image_2 or Image_3 if you want to change one of book-image_2.png or book-image_3.png files
+          "Target": "KediDili.Creaturebook/<X content pack's UniqueID>.<Y chapter's `CreatureNamePrefix`>_<Z creature's ID>_Image1", //Do Image_2 or Image_3 if you want to change one of book-image_2.png or book-image_3.png files, they wont be used if the original pack doesn't enable it though
 }
 ```
 - If this was an image from another mod/one of the game's own stuff you're patching, it obviously would be. I don't know if it'll be actually a trouble for Creaturebook, but in theory I don't think so since it doesn't care about dimensions. Though if it's too far from the original, original `Scale` and `Offset` values can make your image messed up.
 
-# Retexturing Creaturebook's own assets
+
+
+
+
+## Retexturing Creaturebook's Own Assets
 - Of course you can do it! All you should do is do any of these CP patches like:
 ```
 { 
