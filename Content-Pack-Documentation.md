@@ -48,6 +48,8 @@ Each `creature.json` is possible to have these fields below:
 Field Name | Value Type | Default Value    |  Notes
 ---------- | ---------- | ---------------- | ---------------
 `ID` | `int` | - | This is where your creature is in the chapter (This means the smaller ID a creature has, the earlier its page will be). It has to be unique for each creature that are in the same chapter. It always should begin with the first one having `0` as its ID, next one `1`, then `2`, and so goes on.
+`NameKey` | `string` | (see translations section) | Used for pulling translatable Creature name from translation files.
+`DescKey` | `string` | (see translations section) | Used for pulling translatable Creature desc/fun fact from translation files.
 `HasExtraImages` | `bool` | `false` | This sets if your creature owns one or two extra images to display on the Creaturebook menu. If enabled, it'll require the said creature to have a ``book-image_2.png`` under its subfolder. You can also have a ``book-image_3.png``, but it's optional even with this option enabled.
 `HasFunFact` | `bool` | No | `true` | This sets if your creature has a fact to be shared when its discovered on Creaturebook menu's right side. If enabled, would require you to add an ``i18n`` folder (See translations), inside the translation files, your fact should be stored like `"<CreatureNameprefix>_<CreatureID>_name" : "My creature fact"`
 `HasScientificName` | `bool` | `true` | This sets if your creature should have a scientific name. Enabling this will require `ScientificName` to be filled.
