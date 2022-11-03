@@ -59,7 +59,7 @@ Field Name | Value Type | Default Value    |  Notes
 
 
 
-## Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?
+## Image Dimension Restrictions
 - No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
 
 
