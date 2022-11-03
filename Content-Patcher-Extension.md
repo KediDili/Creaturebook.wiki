@@ -24,14 +24,14 @@
 ]
 ```
 
-**Are there any image size restrictions with any of `book-image.png`, `book-image_2.png` or `book-image_3.png` files?**
-- No restrictions put by Creaturebook itself! However, it should be smaller than 4096x4096, because that this is a game limitation.
+
+
 
 ## CP Tokens
 **Can I access any of the data Creaturebook keeps track of?**
 - Sure, you can use it's Content Patcher intermod tokens! Here's what each one of them does:
 
-Token Name | What input does it want? | Returns This Value Type | Nice but what's value is this?
+Token Name | What input does it want? | Returns Value Type | Nice but what's value is this?
 ----------- | ------------------- | ----------------------- | -----------------------------
 `AllCreatures` | None | `int` | How many creatures has been successfully registered to Creaturebook.
 `AllDiscoveredCreatures` | None | `int` | How many creatures has been discovered in the current save.
